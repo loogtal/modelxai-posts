@@ -1,0 +1,160 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model × AI Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&family=Kanit:wght@500;600&display=swap">
+<style>
+/* Layout: one editorial column, pricing cards in a grid that stacks to one column on phones */
+:root {
+  --bg:#fbf8f7; --fg:#1c1718; --muted:#6a5f61; --card:#ffffff; --line:#ebdfe0; --accent:#9e4f5c;
+  --inv-bg:#1c1718; --inv-fg:#fbf8f7; --inv-muted:#cdbfc1;
+  --display:"Kanit","Sukhumvit Set","Thonburi","Noto Sans Thai",sans-serif;
+  --body:"IBM Plex Sans Thai","Sukhumvit Set","Thonburi","Noto Sans Thai",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg:#151213; --fg:#f3ecec; --muted:#b3a6a8; --card:#1e1a1b; --line:#342c2e; --accent:#e0939f;
+  --inv-bg:#f3ecec; --inv-fg:#151213; --inv-muted:#5b5052; color-scheme:dark; } }
+:root[data-theme="dark"] {
+  --bg:#151213; --fg:#f3ecec; --muted:#b3a6a8; --card:#1e1a1b; --line:#342c2e; --accent:#e0939f;
+  --inv-bg:#f3ecec; --inv-fg:#151213; --inv-muted:#5b5052; color-scheme:dark; }
+* { box-sizing:border-box; }
+body { background:var(--bg); color:var(--fg); font-family:var(--body); font-size:16px; line-height:1.7; }
+.wrap { max-width:1060px; margin:0 auto; padding-left:max(20px, env(safe-area-inset-left, 0px)); padding-right:max(20px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3, .logo, .price { font-family:var(--display); text-wrap:balance; }
+a:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+header { display:flex; justify-content:space-between; align-items:center; gap:12px; padding-block:22px; }
+.logo { font-weight:600; letter-spacing:.08em; }
+.btn { display:inline-block; background:var(--fg); color:var(--bg); padding:12px 22px; border-radius:999px; text-decoration:none; font-weight:600; }
+.btn.ghost { background:transparent; color:var(--fg); border:1.5px solid var(--fg); }
+.hero { padding-block:56px 88px; }
+.eyebrow { color:var(--accent); font-weight:700; font-size:.92rem; }
+h1 { font-size:clamp(2.1rem,5.2vw,3.7rem); font-weight:600; line-height:1.2; margin:.3em 0 .45em; max-width:17ch; }
+.lead { font-size:1.12rem; color:var(--muted); max-width:56ch; margin:0 0 32px; }
+.actions { display:flex; gap:12px; flex-wrap:wrap; }
+section { padding-block:72px; border-top:1px solid var(--line); }
+h2 { font-size:clamp(1.6rem,3vw,2.3rem); font-weight:600; line-height:1.3; margin:0 0 32px; }
+.grid { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr)); }
+.card { min-width:0; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:28px; display:flex; flex-direction:column; }
+.card.feature { background:var(--inv-bg); color:var(--inv-fg); border-color:var(--inv-bg); }
+.card.feature ul, .card.feature .price small { color:var(--inv-muted); }
+.tag { font-size:.85rem; font-weight:700; color:var(--accent); }
+.card h3 { font-size:1.22rem; font-weight:600; margin:.3em 0 .2em; line-height:1.4; }
+.card ul { padding-left:1.1em; color:var(--muted); flex:1; margin:12px 0 20px; }
+.price { font-size:1.55rem; font-weight:600; line-height:1.3; font-variant-numeric:tabular-nums; }
+.price small { display:block; font-family:var(--body); font-size:.9rem; font-weight:400; color:var(--muted); }
+.why { display:grid; gap:28px; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); }
+.why div { min-width:0; }
+.why b { display:block; font-size:1.12rem; margin-bottom:6px; }
+.why p, .steps span { margin:0; color:var(--muted); }
+.steps { list-style:none; padding:0; margin:0; display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); counter-reset:s; }
+.steps li { counter-increment:s; min-width:0; }
+.steps li::before { content:"0" counter(s); display:block; font-family:var(--display); font-size:2.3rem; font-weight:600; color:var(--accent); line-height:1.2; }
+details { border-bottom:1px solid var(--line); padding-block:18px; }
+summary { cursor:pointer; font-weight:600; font-size:1.06rem; }
+details p { color:var(--muted); margin:10px 0 0; }
+.cta { text-align:center; padding-block:88px; border-top:1px solid var(--line); }
+.cta p { color:var(--muted); margin:0 auto 24px; max-width:46ch; }
+.line-id { margin-top:16px; font-size:.95rem; color:var(--muted); }
+.line-id b { color:var(--fg); user-select:all; }
+footer { padding-block:28px 40px; color:var(--muted); font-size:.9rem; border-top:1px solid var(--line); }
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="logo">MODEL × AI STUDIO</div>
+  <a class="btn ghost" href="https://line.me/ti/p/~zombiekiss3">ทัก LINE</a>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">AI สำหรับแบรนด์แฟชั่น & บิวตี้</div>
+  <h1>นางแบบที่เขียน AI เป็น ช่วยแบรนด์คุณขายได้ทั้งวันทั้งคืน</h1>
+  <p class="lead">ฉันทำงานหน้ากล้องในฐานะนางแบบ และเขียน AI เป็นอาชีพ จึงรู้ทั้งว่าภาพแบบไหนขายของได้ และควรให้ AI ทำงานแทนคุณตรงไหนบ้าง ทั้งตอบแชท ทำภาพสินค้า และทำคอนเทนต์</p>
+  <div class="actions">
+    <a class="btn" href="https://line.me/ti/p/~zombiekiss3">ขอดูตัวอย่างงานจากสินค้าร้านคุณ</a>
+    <a class="btn ghost" href="#services">ดูแพ็กเกจ</a>
+  </div>
+</div>
+
+<section id="services">
+  <h2>เลือกให้ AI ช่วยเรื่องไหนก่อนดี</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="tag">ขายได้ตอนคุณหลับ</div>
+      <h3>แชทบอทตอบลูกค้า 24 ชม.</h3>
+      <ul>
+        <li>ใช้กับ LINE OA หรือ Facebook Page</li>
+        <li>ตอบเรื่องราคา ไซส์ ค่าส่ง และโปรโมชัน</li>
+        <li>ถ้าลูกค้าถามเกินข้อมูลร้าน บอทจะส่งต่อให้คุณ ไม่ตอบมั่ว</li>
+        <li>อัปเดตข้อมูลสินค้าให้ทุกเดือน</li>
+      </ul>
+      <div class="price">9,900 ฿<small>ค่าติดตั้ง + ค่าดูแล 2,500 ฿/เดือน</small></div>
+    </div>
+    <div class="card">
+      <div class="tag">ไม่ต้องจ้างช่างภาพ</div>
+      <h3>ภาพสินค้า & นางแบบ AI</h3>
+      <ul>
+        <li>ทำได้ทั้งภาพ lookbook ภาพโฆษณา และแบนเนอร์ร้าน</li>
+        <li>ใช้รูปสินค้าจริงเป็นต้นแบบ ภาพจึงไม่ผิดปก</li>
+        <li>ภาพทั้งร้านออกมาโทนเดียวกัน</li>
+      </ul>
+      <div class="price">4,900 ฿<small>20 ภาพ · หรือแพ็กรายเดือน 60 ภาพ 9,900 ฿</small></div>
+    </div>
+    <div class="card feature">
+      <div class="tag">มีที่นี่ที่เดียว</div>
+      <h3>Digital Twin: ให้ฉันเป็นนางแบบ AI ประจำแบรนด์</h3>
+      <ul>
+        <li>ใช้หน้าตาและสไตล์ของฉันในภาพแคมเปญได้ทุกเดือน</li>
+        <li>ไม่ต้องจองคิวถ่าย และไม่ต้องจ่ายค่าสตูดิโอ</li>
+        <li>ทุกภาพผ่านการอนุมัติจากฉันก่อนเผยแพร่ และมีสัญญาที่ระบุขอบเขตชัดเจน</li>
+      </ul>
+      <div class="price">15,000 ฿<small>ต่อเดือน (ราคาเริ่มต้น แบบไม่ผูกขาด)</small></div>
+    </div>
+    <div class="card">
+      <div class="tag">ทำเองก็ได้</div>
+      <h3>AI Prompt Kit <span style="white-space:nowrap">60 พรอมต์</span></h3>
+      <ul>
+        <li>มีพรอมต์สำหรับเขียนขาย แคปชัน สคริปต์ ตอบแชท และภาพสินค้า</li>
+        <li>เขียนมาเพื่อแบรนด์แฟชั่นและบิวตี้โดยเฉพาะ</li>
+        <li>ได้ไฟล์ PDF ไปใช้ทันทีหลังโอน</li>
+      </ul>
+      <div class="price">390 ฿<small>จ่ายครั้งเดียว ใช้ได้ตลอด</small></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>ทำไมต้องเป็นฉัน</h2>
+  <div class="why">
+    <div><b>รู้ว่าภาพแบบไหนขายได้</b><p>เพราะอยู่หน้ากล้องจริง จึงรู้เรื่องแสง มุมกล้อง และท่าทางที่ทำให้สินค้าดูแพงขึ้น แล้วสั่ง AI ให้ทำตามได้ตรงจุด</p></div>
+    <div><b>คุม AI ได้ ไม่ใช่แค่กดใช้</b><p>เขียนระบบ AI เองทั้งหมด จึงปรับให้ตรงกับร้านคุณได้ และตั้งไม่ให้ AI ตอบเกินข้อมูลจริง</p></div>
+    <div><b>เข้าใจภาษาแบรนด์แฟชั่น</b><p>ไม่ต้องอธิบายซ้ำว่าลุคแบบไหนคือ “มินิมอลแต่แพง” เพราะเราพูดภาษาเดียวกัน</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>เริ่มง่ายใน 3 ขั้น</h2>
+  <ol class="steps">
+    <li><b>ทักมาเล่าว่าร้านขายอะไร</b><br><span>ส่งลิงก์ร้านหรือรูปสินค้ามา 2–3 รูป</span></li>
+    <li><b>ดูตัวอย่างงานจากสินค้าร้านคุณ</b><br><span>จะได้เห็นงานจริงก่อนตัดสินใจจ่าย</span></li>
+    <li><b>เลือกแพ็กเกจแล้วเริ่มได้ใน 3 วัน</b><br><span>แพ็กรายเดือนยกเลิกได้ แค่แจ้งล่วงหน้า 30 วัน</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2>คำถามที่พบบ่อย</h2>
+  <details><summary>ต้องมีความรู้เรื่อง AI ไหม</summary><p>ไม่ต้องเลย ฉันตั้งค่าทุกอย่างให้ คุณแค่ส่งข้อมูลร้านมา</p></details>
+  <details><summary>ถ้าแชทบอทตอบผิดจะทำยังไง</summary><p>บอทจะตอบเฉพาะจากข้อมูลร้านที่คุณยืนยันแล้ว ถ้าลูกค้าถามเกินจากนั้น บอทจะส่งต่อให้คุณตอบเอง</p></details>
+  <details><summary>ภาพ AI จะทำให้ลูกค้าได้ของไม่ตรงปกไหม</summary><p>ไม่ เพราะทุกภาพใช้สินค้าจริงเป็นต้นแบบ และตรวจทีละภาพว่าสี ทรง และรายละเอียดตรงกับของจริง</p></details>
+  <details><summary>Digital Twin ปลอดภัยไหม</summary><p>มีสัญญากำหนดชัดว่าใช้ได้ที่ไหน นานเท่าไร และห้ามใช้ทำอะไร ทุกภาพต้องผ่านการอนุมัติก่อนเผยแพร่ และเมื่อหมดสัญญาไฟล์ทั้งหมดจะถูกลบ</p></details>
+</section>
+
+<div class="cta">
+  <h2>อยากเห็นว่า AI ทำอะไรให้ร้านคุณได้บ้าง</h2>
+  <p>ส่งรูปสินค้ามา 1 รูป ฉันจะทำตัวอย่างภาพและแคปชันให้ดูก่อนเลย</p>
+  <a class="btn" href="https://line.me/ti/p/~zombiekiss3">ทัก LINE เลย</a>
+  <div class="line-id">LINE ID: <b>zombiekiss3</b></div>
+</div>
+
+<footer>© Model × AI Studio · ราคาทั้งหมดเป็นราคาเริ่มต้น</footer>
+</div>
