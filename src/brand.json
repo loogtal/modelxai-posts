@@ -14,7 +14,7 @@
   },
   "cta": {
     "services": "💬 แชทกับผู้ช่วย AI 24 ชม. ที่ลิงก์ในโปรไฟล์ หรือ LINE: zombiekiss3",
-    "prompt_kit": "สั่งได้ที่ผู้ช่วย AI ในลิงก์โปรไฟล์ หรือแอด LINE: zombiekiss3 แล้วพิมพ์ KIT",
+    "prompt_kit": "ซื้อได้เลยที่ลิงก์ในโปรไฟล์ จ่ายผ่าน PromptPay หรือบัตร ได้ไฟล์ทันที",
     "general": "แชทกับผู้ช่วย AI ได้ 24 ชม. ที่ลิงก์ในโปรไฟล์"
   },
   "voice": "นางแบบที่เขียน AI เป็น พูดกับเจ้าของแบรนด์แฟชั่นและบิวตี้แบบเป็นกันเอง ใช้สรรพนาม ฉัน ตรงไปตรงมา ไม่ขายฝัน",
@@ -25,5 +25,6 @@
     "ห้ามใส่ไฟล์ Prompt Kit หรือไฟล์ที่ขายลงใน repo นี้ เพราะ repo เป็นสาธารณะ",
     "ห้ามบอกให้ลูกค้าทัก DM เพราะ DM ไม่มีระบบตอบอัตโนมัติ ให้ใช้ cta แทน"
   ],
-  "chat_url": "https://liserosaliz.app.n8n.cloud/webhook/8c6f4dfe-5ba0-4902-84e6-c4f9f0249205/chat"
+  "chat_url": "https://liserosaliz.app.n8n.cloud/webhook/8c6f4dfe-5ba0-4902-84e6-c4f9f0249205/chat",
+  "prompt_kit_buy_url": "https://buy.stripe.com/5kQ5kFerD3WpdiR2R3cfK02"
 }
